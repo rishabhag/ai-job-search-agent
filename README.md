@@ -97,3 +97,7 @@ Claude and Claude Code (the agent), public ATS APIs, LinkedIn, Apollo, Gmail, Go
 ## License
 
 MIT
+
+## Daily no-AI scan (GitHub Actions)
+
+`.github/workflows/daily-scan.yml` runs every weekday at 7:17 AM IST. It uses [JobSpy](https://github.com/speedyapply/JobSpy) to pull fresh roles from Indeed India, Naukri and Glassdoor, scores them with the rule-based `scanner/score.py` (no AI), drops anything in `data/seen.txt`, and commits `data/new_leads.csv`. The agent's morning run reads only that file instead of searching the web itself, which saves model usage. LinkedIn is covered by job-alert emails. Search terms and cities live in `jobspy_scan/config.json`. Run it by hand from the Actions tab with "Run workflow".
