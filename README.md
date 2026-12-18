@@ -4,7 +4,7 @@ An AI agent, built and run with Claude, that treats a job search like a growth f
 
 I'm a marketing and growth professional (acquisition, retention and CLM in consumer telecom), not a software engineer. I designed this the way I'd design a campaign: define the target customer, score the leads, cut time to first touch, personalise follow-ups, and track conversion every day. Claude wrote and runs the code; I own the strategy, rules and guardrails.
 
-**Case study page:** [rishabhag.github.io/ai-job-search-agent](https://rishabhag.github.io/ai-job-search-agent/) (a one-page visual walkthrough of the funnel, guardrails and first 48 hours of results; source in [`docs/index.html`](docs/index.html))
+**Case study page:** [rishabhag.github.io/ai-job-search-agent](https://rishabhag.github.io/ai-job-search-agent/) (a one-page visual walkthrough of the funnel, guardrails and three-week results; source in [`docs/index.html`](docs/index.html))
 
 ## Results, first three weeks (29 Nov to 18 Dec 2026)
 
@@ -35,14 +35,14 @@ flowchart LR
   H --> J
 ```
 
-1. **Scan.** Public career-portal APIs of 30+ companies (Greenhouse, Lever, SmartRecruiters, Ashby), job boards, LinkedIn search and job-alert emails. Six runs a day, newest postings first.
+1. **Scan.** Public career-portal APIs of 30+ companies (Greenhouse, Lever, SmartRecruiters, Ashby), job boards (via a no-AI GitHub Action every weekday morning), LinkedIn, job-alert emails and an alumni job group. Newest postings first.
 2. **Screen.** Drops anything already seen, junior titles, low pay bands, and cities outside the target region.
-3. **Score.** Role fit, seniority, location, company quality and freshness. A role posted in the last 24 hours goes to the front of the queue, because early applications get read first.
-4. **Apply.** Fills application forms with the CV and standard answers, and writes a short cover note for top matches.
-5. **Research people.** Recruiters, talent acquisition, the job poster and fellow alumni at each company.
+3. **Score.** A rule-based scorer (no AI) rates role fit, seniority, location, company quality and freshness. A role posted in the last 24 hours goes to the front of the queue, because early applications get read first.
+4. **Apply.** Fills application forms with the CV and standard answers. Every LinkedIn Easy Apply is doubled up with an application on the company's own portal and a message to HR there.
+5. **Research people.** In a fixed order at each company: alumni in HR, other recruiters, alumni in other functions, then the hiring manager. Work emails come from FullEnrich, verified only.
 6. **Review.** In week one I approved every message. Once the tone was right, cold outreach went direct, and only messages that commit me or go to close contacts wait for me.
 7. **Reach out.** Alumni first for referrals, then HR and the hiring team. Short, human notes that always include the job link and the CV.
-8. **Track.** Every role and contact goes into a tracker. Replies are checked hourly, and follow-up reminders go into the digest.
+8. **Track.** Every role and contact goes into a tracker. Replies are checked three times a day, and follow-ups go out after 3 quiet days.
 
 ## Guardrails (the part I care most about)
 
@@ -65,14 +65,31 @@ Applications are low risk and time sensitive, so the agent does them alone. Mess
 | Path | What it is |
 |---|---|
 | [`docs/index.html`](docs/index.html) | The case study page, served with GitHub Pages. |
-| [`agent/ROUTINES.md`](agent/ROUTINES.md) | How the agent runs today: three scheduled routines (scan and apply, outreach, reply check), each a fresh session that reads its memory from files. |
-| [`agent/RUNBOOK.md`](agent/RUNBOOK.md) | The operating manual the agent follows on every run. This is the real "program": plain-English rules for sourcing, scoring, applying, outreach and guardrails. |
+| [`agent/ROUTINES.md`](agent/ROUTINES.md) | How the agent runs today: a no-AI scan, then three scheduled routines (scan and apply, outreach, reply check), each a fresh session that reads its memory from files. |
+| [`agent/RULES.md`](agent/RULES.md) | The short core of the rules every run reads first: profile, score bar, schedule, hard limits, who to contact and token rules. |
+| [`agent/tasks/`](agent/tasks/) | One file per job: scan, apply, outreach, replies. A run reads only its own. |
+| [`agent/templates.md`](agent/templates.md) | Fill-in-the-blanks outreach messages for alumni, HR, hiring managers, hidden-market asks and follow-ups. |
+| [`skill/career-job-agent/SKILL.md`](skill/career-job-agent/SKILL.md) | The rules packaged as a Claude skill that every scheduled run loads first. |
+| [`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) | The no-AI daily scan (see below). |
+| [`scanner/score.py`](scanner/score.py) | Rule-based 0 to 100 job scorer. No AI, no network. |
 | [`scanner/feeds.py`](scanner/feeds.py) | Pulls open roles from public ATS feeds and filters by title and location. |
 | [`scanner/alerts.py`](scanner/alerts.py) | Parses LinkedIn job-alert emails into structured leads using the same filters. |
 | [`scanner/companies.example.json`](scanner/companies.example.json) | Example list of companies and their ATS feed slugs. |
 | [`browser/lever_fill.js`](browser/lever_fill.js) | Fills a Lever application form from a candidate profile and returns any required question it could not answer, instead of guessing. |
+| [`agent/archive/RUNBOOK_v1.md`](agent/archive/RUNBOOK_v1.md) | The first runbook, from week one, kept for comparison. |
 
 Personal data is not in this repo: no tracker, contact lists, CV, credentials or account IDs. Scripts that automate LinkedIn messaging are also left out on purpose.
+
+## Daily no-AI scan (GitHub Actions)
+
+`.github/workflows/daily-scan.yml` runs every weekday at 7:17 AM IST. It uses [JobSpy](https://github.com/speedyapply/JobSpy) to pull fresh roles from Indeed India, Naukri and Glassdoor, scores them with the rule-based `scanner/score.py` (no AI), drops anything in `data/seen.txt`, and commits `data/new_leads.csv`. The agent's morning run reads only that file instead of searching the web itself, which saves model usage. LinkedIn is covered by job-alert emails. Search terms and cities live in `jobspy_scan/config.json`. Run it by hand from the Actions tab with "Run workflow".
+
+## Changelog
+
+- **18 Dec 2026.** Rules split into a 6 KB core ([`agent/RULES.md`](agent/RULES.md)) plus one file per task, packaged as a Claude skill, so each run reads about a quarter of what it used to. Added the no-AI daily scan and rule-based scorer. New rule: every Easy Apply also gets a career-portal application and HR outreach. Fixed contact order at each company (alumni in HR, other HR, other alumni, hiring manager), with verified work emails from FullEnrich.
+- **18 Dec 2026.** Moved from one long chat to three scheduled routines that start fresh each run ([`agent/ROUTINES.md`](agent/ROUTINES.md)).
+- **30 Nov 2026.** Score cutoff lowered from 60 to 40 after day one; cold outreach moved from approve-each-message to send-direct with guardrails.
+- **29 Nov 2026.** First version: one runbook ([`agent/archive/RUNBOOK_v1.md`](agent/archive/RUNBOOK_v1.md)).
 
 ## Run the scanner yourself
 
@@ -92,12 +109,9 @@ Claude and Claude Code (the agent), public ATS APIs, LinkedIn, Apollo, Gmail, Go
 - **Guardrails are features.** Deciding where a human approves is what makes it safe to let AI move fast everywhere else.
 - **Speed compounds.** Being first to apply and first to follow up mattered more than polishing each application.
 - **Put memory in files, not chats.** A long-running chat buried old instructions. Fresh sessions that read one rules file are cheaper and more reliable.
+- **Make the cheap parts dumb.** Scanning and scoring don't need a model. Moving them to a scheduled GitHub Action and a rule-based scorer left the AI budget for applying and writing to people.
 - **Iterate on live data.** I started with a score cutoff of 60, saw it filtered out roles I wanted, and moved it to 40 on day two.
 
 ## License
 
 MIT
-
-## Daily no-AI scan (GitHub Actions)
-
-`.github/workflows/daily-scan.yml` runs every weekday at 7:17 AM IST. It uses [JobSpy](https://github.com/speedyapply/JobSpy) to pull fresh roles from Indeed India, Naukri and Glassdoor, scores them with the rule-based `scanner/score.py` (no AI), drops anything in `data/seen.txt`, and commits `data/new_leads.csv`. The agent's morning run reads only that file instead of searching the web itself, which saves model usage. LinkedIn is covered by job-alert emails. Search terms and cities live in `jobspy_scan/config.json`. Run it by hand from the Actions tab with "Run workflow".
