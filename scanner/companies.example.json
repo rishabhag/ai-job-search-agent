@@ -1,0 +1,162 @@
+[
+ {
+  "name": "Razorpay",
+  "ats": "greenhouse",
+  "slug": "razorpaysoftwareprivatelimited"
+ },
+ {
+  "name": "Groww",
+  "ats": "greenhouse",
+  "slug": "groww"
+ },
+ {
+  "name": "Slice",
+  "ats": "greenhouse",
+  "slug": "slice"
+ },
+ {
+  "name": "InMobi",
+  "ats": "greenhouse",
+  "slug": "inmobi"
+ },
+ {
+  "name": "Glance",
+  "ats": "greenhouse",
+  "slug": "glance"
+ },
+ {
+  "name": "Wise",
+  "ats": "greenhouse",
+  "slug": "wise"
+ },
+ {
+  "name": "Airbnb",
+  "ats": "greenhouse",
+  "slug": "airbnb"
+ },
+ {
+  "name": "Stripe",
+  "ats": "greenhouse",
+  "slug": "stripe"
+ },
+ {
+  "name": "Coinbase",
+  "ats": "greenhouse",
+  "slug": "coinbase"
+ },
+ {
+  "name": "Agoda",
+  "ats": "greenhouse",
+  "slug": "agoda"
+ },
+ {
+  "name": "BlueStone",
+  "ats": "greenhouse",
+  "slug": "bluestone"
+ },
+ {
+  "name": "CRED",
+  "ats": "lever",
+  "slug": "cred"
+ },
+ {
+  "name": "Meesho",
+  "ats": "lever",
+  "slug": "meesho"
+ },
+ {
+  "name": "Eternal (Zomato/Blinkit)",
+  "ats": "lever",
+  "slug": "eternal"
+ },
+ {
+  "name": "Paytm",
+  "ats": "lever",
+  "slug": "paytm"
+ },
+ {
+  "name": "Zeta",
+  "ats": "lever",
+  "slug": "zeta"
+ },
+ {
+  "name": "FamPay",
+  "ats": "lever",
+  "slug": "fampay"
+ },
+ {
+  "name": "Pocket FM",
+  "ats": "lever",
+  "slug": "pocketfm"
+ },
+ {
+  "name": "Spotify",
+  "ats": "lever",
+  "slug": "spotify"
+ },
+ {
+  "name": "Swiggy",
+  "ats": "smartrecruiters",
+  "slug": "swiggy"
+ },
+ {
+  "name": "Cars24",
+  "ats": "smartrecruiters",
+  "slug": "cars24"
+ },
+ {
+  "name": "Upstox",
+  "ats": "smartrecruiters",
+  "slug": "upstox"
+ },
+ {
+  "name": "Unacademy",
+  "ats": "smartrecruiters",
+  "slug": "unacademy"
+ },
+ {
+  "name": "Uber",
+  "ats": "smartrecruiters",
+  "slug": "uber"
+ },
+ {
+  "name": "Wise",
+  "ats": "smartrecruiters",
+  "slug": "wise"
+ },
+ {
+  "name": "Sodexo",
+  "ats": "smartrecruiters",
+  "slug": "sodexo"
+ },
+ {
+  "name": "ixigo",
+  "ats": "smartrecruiters",
+  "slug": "ixigo"
+ },
+ {
+  "name": "Lendingkart",
+  "ats": "smartrecruiters",
+  "slug": "lendingkart"
+ },
+ {
+  "name": "BlueStone",
+  "ats": "smartrecruiters",
+  "slug": "bluestone"
+ },
+ {
+  "name": "Rebel Foods",
+  "ats": "smartrecruiters",
+  "slug": "rebelfoods"
+ },
+ {
+  "name": "Freshworks",
+  "ats": "smartrecruiters",
+  "slug": "freshworks"
+ },
+ {
+  "name": "Navi",
+  "ats": "ashby",
+  "slug": "navi"
+ }
+]
