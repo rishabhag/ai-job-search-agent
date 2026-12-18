@@ -1,0 +1,32 @@
+name: Daily job scan (no AI)
+
+on:
+  schedule:
+    - cron: "47 1 * * 1-5"   # 7:17 AM IST, Mon to Fri, before the 8:51 AM agent run
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobspy_scan/requirements.txt
+      - run: python jobspy_scan/scan.py
+      - name: Commit new leads
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/new_leads.csv data/seen.txt
+          git diff --cached --quiet || git commit -m "Daily leads $(date -u +%F)"
+          git push

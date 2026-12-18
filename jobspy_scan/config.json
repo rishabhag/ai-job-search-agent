@@ -1,0 +1,11 @@
+{
+  "sites": ["indeed", "naukri", "glassdoor"],
+  "terms": ["growth manager", "product marketing manager", "CRM lifecycle retention manager",
+            "brand manager", "marketing manager", "strategy manager", "revenue pricing manager",
+            "business analytics manager"],
+  "cities": ["Gurugram", "Noida", "New Delhi", "Jaipur", "Chandigarh", "Lucknow"],
+  "per_query": 20,
+  "hours_old": 30,
+  "min_score": 40,
+  "pause_seconds": 2
+}
