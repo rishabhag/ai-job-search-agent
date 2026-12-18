@@ -68,11 +68,13 @@ def score_row(r):
     except ValueError:
         s += 6
     try:
-        mx = float(r.get("max_amount") or 0)
+        # Use the top of the range; if a listing shows only the bottom, use that.
+        mx = float(r.get("max_amount") or 0) or float(r.get("min_amount") or 0)
         interval = (r.get("interval") or "yearly").lower()
-        if interval.startswith("month"): mx *= 12
+        per_year = {"month": 12, "week": 52, "day": 260, "hour": 2080}
+        mx *= next((n for k, n in per_year.items() if interval.startswith(k)), 1)
         if 0 < mx < 2000000:
-            s -= 30; why.append("pay under 20L")
+            return min(s, 20), ", ".join(why + ["pay under 20L"])
     except ValueError:
         pass
     return max(0, min(100, s)), ", ".join(why)
