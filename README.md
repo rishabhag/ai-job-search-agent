@@ -6,15 +6,18 @@ I'm a marketing and growth professional (acquisition, retention and CLM in consu
 
 **Case study page:** [rishabhag.github.io/ai-job-search-agent](https://rishabhag.github.io/ai-job-search-agent/) (a one-page visual walkthrough of the funnel, guardrails and first 48 hours of results; source in [`docs/index.html`](docs/index.html))
 
-## Results, first 48 hours (29 to 30 Nov 2026)
+## Results, first three weeks (29 Nov to 18 Dec 2026)
 
 | Stage | Count |
 |---|---|
-| Roles screened | 220+ |
-| Shortlisted (scored and logged) | 43 |
-| Applications submitted | 25 |
-| Recruiters, hiring team and alumni contacted (all approved by me) | about 80 |
-| Replies from HR and hiring teams | 10 |
+| Roles screened | 770+ |
+| Shortlisted (scored and logged) | 252 |
+| Applications submitted | 131 |
+| People contacted (alumni, HR, hiring teams) | 329 |
+| People who wrote back | 88 |
+| Interview or assessment stages | 4 |
+
+In the first 48 hours the numbers were 220+ screened, 25 applied, about 80 contacted and 10 replies.
 
 ## How it works
 
