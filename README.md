@@ -4,7 +4,7 @@ An AI agent, built and run with Claude, that treats a job search like a growth f
 
 I'm a marketing and growth professional (acquisition, retention and CLM in consumer telecom), not a software engineer. I designed this the way I'd design a campaign: define the target customer, score the leads, cut time to first touch, personalise follow-ups, and track conversion every day. Claude wrote and runs the code; I own the strategy, rules and guardrails.
 
-**Case study page:** _add the public link to the portfolio page here_
+**Case study page:** [rishabhag.github.io/ai-job-search-agent](https://rishabhag.github.io/ai-job-search-agent/) (a one-page visual walkthrough of the funnel, guardrails and first 48 hours of results; source in [`docs/index.html`](docs/index.html))
 
 ## Results, first 48 hours (29 to 30 Nov 2026)
 
@@ -61,6 +61,7 @@ Applications are low risk and time sensitive, so the agent does them alone. Mess
 
 | Path | What it is |
 |---|---|
+| [`docs/index.html`](docs/index.html) | The case study page, served with GitHub Pages. |
 | [`agent/ROUTINES.md`](agent/ROUTINES.md) | How the agent runs today: three scheduled routines (scan and apply, outreach, reply check), each a fresh session that reads its memory from files. |
 | [`agent/RUNBOOK.md`](agent/RUNBOOK.md) | The operating manual the agent follows on every run. This is the real "program": plain-English rules for sourcing, scoring, applying, outreach and guardrails. |
 | [`scanner/feeds.py`](scanner/feeds.py) | Pulls open roles from public ATS feeds and filters by title and location. |
