@@ -3,7 +3,12 @@ name: Daily job scan (no AI)
 on:
   schedule:
     - cron: "47 1 * * 1-5"   # 7:17 AM IST, Mon to Fri, before the 8:51 AM agent run
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit the leads (untick for a test run that only uploads them as an artifact)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +28,18 @@ jobs:
           python-version: "3.11"
       - run: pip install -r jobspy_scan/requirements.txt
       - run: python jobspy_scan/scan.py
+      - name: Careers-site scan (Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Keka, Darwinbox)
+        run: python jobspy_scan/careers_scan.py
+        continue-on-error: true   # a careers-site failure must never block the JobSpy leads
+        timeout-minutes: 25
+      - name: Upload leads (test runs)
+        if: github.event_name == 'workflow_dispatch' && !inputs.commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-leads
+          path: data/new_leads.csv
       - name: Commit new leads
+        if: github.event_name != 'workflow_dispatch' || inputs.commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
