@@ -38,7 +38,7 @@ def get(url, body=None, tries=3):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503) or i == tries - 1:
                 raise
-            time.sleep(10 * (i + 1))
+            time.sleep(15 * 2 ** i)
 
 
 def norm(company, title, loc, url, posted, src):
@@ -91,11 +91,6 @@ def ashby(slug, name):
     return out
 
 
-# Workday keyword searches. Workday boards hold thousands of roles, so search instead of listing all.
-WORKDAY_TERMS = ["marketing", "growth", "brand", "strategy", "retention", "lifecycle", "CRM", "revenue", "pricing",
-                 "analytics", "go-to-market", "category", "customer value", "monetization"]
-
-
 def _workday_age(text):
     """'Posted Today' / 'Posted Yesterday' / 'Posted 3 Days Ago' / 'Posted 30+ Days Ago' -> days."""
     t = (text or "").lower()
@@ -107,43 +102,57 @@ def _workday_age(text):
     return int(m.group(1)) if m else None
 
 
-def workday(slug, name, max_age=None, terms=WORKDAY_TERMS):
-    """slug = '<host>/<tenant>/<site>', e.g. 'mastercard.wd1/mastercard/CorporateCareers'."""
+def _facet_values(facets):
+    """Flatten Workday facets (some are nested, e.g. locationMainGroup -> locations) to (param, id, label, count)."""
+    out = []
+    for f in facets or []:
+        for v in f.get("values", []):
+            if v.get("values"):
+                out += _facet_values([v])
+            elif v.get("id"):
+                out.append((f.get("facetParameter"), v["id"], v.get("descriptor") or "", v.get("count") or 0))
+    return out
+
+
+def workday(slug, name, max_age=None, max_pages=25):
+    """slug = '<host>/<tenant>/<site>', e.g. 'mastercard.wd1/mastercard/CorporateCareers'.
+
+    Workday rate-limits by IP, so this makes few calls: one to read the location filters, then the newest
+    roles in the target cities (newest first), stopping once postings are older than max_age days.
+    """
     host, tenant, site = slug.split("/")
     base = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
-    out, seen = [], set()
-    for term in terms:
-        for offset in (0, 20):
-            d = get(f"{base}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
-            posts = d.get("jobPostings", [])
-            for j in posts:
-                path = j.get("externalPath", "")
-                if not path or path in seen:
-                    continue
-                seen.add(path)
-                age = _workday_age(j.get("postedOn"))
-                if max_age is not None and age is not None and age > max_age:
-                    continue
-                title = j.get("title", "")
-                if not TITLE_OK.search(title) or TITLE_BAD.search(title):
-                    continue
-                loc, posted = j.get("locationsText", ""), ""
-                if age is not None:
-                    posted = (date.today() - timedelta(days=age)).isoformat()
-                if not LOC_OK.search(loc + " " + path):
-                    # "3 Locations" or a city not in the path: read the posting for its full location list.
-                    try:
-                        info = get(f"{base}{path}").get("jobPostingInfo", {})
-                        loc = ", ".join([info.get("location", "")] + info.get("additionalLocations", []))
-                        posted = (info.get("startDate") or posted)[:10]
-                    except Exception:
-                        pass
-                out.append(norm(name, title, loc, f"https://{host}.myworkdayjobs.com/{site}{path}", posted, "Workday"))
-            ages = [_workday_age(j.get("postedOn")) for j in posts]
-            if len(posts) < 20 or (max_age is not None and ages and all(a is not None and a > max_age for a in ages)):
-                break
-            time.sleep(1)
-        time.sleep(1)
+    first = get(f"{base}/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+    vals = _facet_values(first.get("facets"))
+    cities = [v for v in vals if LOC_OK.search(v[2]) and not LOC_BAD.search(v[2])]
+    if cities:  # filter to target-city locations, one facet parameter (the one with most matches)
+        param = max({v[0] for v in cities}, key=lambda p: sum(v[3] for v in cities if v[0] == p))
+        facets = {param: [v[1] for v in cities if v[0] == param]}
+        city_names = ", ".join(sorted({v[2] for v in cities if v[0] == param}))[:200]
+    else:  # no city filter on this board: fall back to the India country filter, or to everything
+        india = [v for v in vals if re.fullmatch(r"india", v[2].strip(), re.I)]
+        facets = {india[0][0]: [india[0][1]]} if india else {}
+        city_names = ""
+    out, page = [], 0
+    while page < max_pages:
+        time.sleep(2)
+        d = get(f"{base}/jobs", {"appliedFacets": facets, "limit": 20, "offset": page * 20, "searchText": ""})
+        posts = d.get("jobPostings", [])
+        old = 0
+        for j in posts:
+            age = _workday_age(j.get("postedOn"))
+            if max_age is not None and age is not None and age > max_age:
+                old += 1
+                continue
+            path, title = j.get("externalPath", ""), j.get("title", "")
+            loc = j.get("locationsText", "")
+            if city_names and not LOC_OK.search(loc + " " + path):
+                loc = f"{loc} (incl. {city_names})"  # "3 Locations": the city filter says one is a target city
+            posted = (date.today() - timedelta(days=age)).isoformat() if age is not None else ""
+            out.append(norm(name, title, loc, f"https://{host}.myworkdayjobs.com/{site}{path}", posted, "Workday"))
+        if len(posts) < 20 or (posts and old == len(posts)):
+            break
+        page += 1
     return out
 
 
