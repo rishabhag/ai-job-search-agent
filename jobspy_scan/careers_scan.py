@@ -55,7 +55,8 @@ for c in cfg["companies"]:
         else:
             jobs = feeds.FETCH[ats](c["slug"], c["name"])
     except Exception as e:  # one broken board must not stop the scan
-        errors.append(f"{ats}/{c['name']}: {type(e).__name__} {str(e)[:60]}")
+        why = "blocked (sent a web page, not job data)" if isinstance(e, ValueError) else f"{type(e).__name__} {str(e)[:60]}"
+        errors.append(f"{ats}/{c['name']}: {why}")
         print(f"  {ats}/{c['name']}: failed", flush=True)
         continue
     print(f"  {ats}/{c['name']}: {len(jobs)} roles read", flush=True)
