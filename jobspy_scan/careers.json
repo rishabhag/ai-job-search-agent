@@ -1,0 +1,438 @@
+{
+ "_note": "Careers-site scan: public job APIs of Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Keka and Darwinbox boards. Add a company with its ATS and board slug (the part of the careers URL after the host).",
+ "window_days": 7,
+ "min_score": 40,
+ "pause_seconds": 1,
+ "companies": [
+  {
+   "name": "Razorpay",
+   "ats": "greenhouse",
+   "slug": "razorpaysoftwareprivatelimited"
+  },
+  {
+   "name": "Groww",
+   "ats": "greenhouse",
+   "slug": "groww"
+  },
+  {
+   "name": "Slice",
+   "ats": "greenhouse",
+   "slug": "slice"
+  },
+  {
+   "name": "InMobi",
+   "ats": "greenhouse",
+   "slug": "inmobi"
+  },
+  {
+   "name": "Glance",
+   "ats": "greenhouse",
+   "slug": "glance"
+  },
+  {
+   "name": "Wise",
+   "ats": "greenhouse",
+   "slug": "wise"
+  },
+  {
+   "name": "Airbnb",
+   "ats": "greenhouse",
+   "slug": "airbnb"
+  },
+  {
+   "name": "Stripe",
+   "ats": "greenhouse",
+   "slug": "stripe"
+  },
+  {
+   "name": "Coinbase",
+   "ats": "greenhouse",
+   "slug": "coinbase"
+  },
+  {
+   "name": "Agoda",
+   "ats": "greenhouse",
+   "slug": "agoda"
+  },
+  {
+   "name": "BlueStone",
+   "ats": "greenhouse",
+   "slug": "bluestone"
+  },
+  {
+   "name": "CRED",
+   "ats": "lever",
+   "slug": "cred"
+  },
+  {
+   "name": "Meesho",
+   "ats": "lever",
+   "slug": "meesho"
+  },
+  {
+   "name": "Eternal (Zomato/Blinkit)",
+   "ats": "lever",
+   "slug": "eternal"
+  },
+  {
+   "name": "Paytm",
+   "ats": "lever",
+   "slug": "paytm"
+  },
+  {
+   "name": "Zeta",
+   "ats": "lever",
+   "slug": "zeta"
+  },
+  {
+   "name": "FamPay",
+   "ats": "lever",
+   "slug": "fampay"
+  },
+  {
+   "name": "Pocket FM",
+   "ats": "lever",
+   "slug": "pocketfm"
+  },
+  {
+   "name": "Spotify",
+   "ats": "lever",
+   "slug": "spotify"
+  },
+  {
+   "name": "Swiggy",
+   "ats": "smartrecruiters",
+   "slug": "swiggy"
+  },
+  {
+   "name": "Cars24",
+   "ats": "smartrecruiters",
+   "slug": "cars24"
+  },
+  {
+   "name": "Upstox",
+   "ats": "smartrecruiters",
+   "slug": "upstox"
+  },
+  {
+   "name": "Unacademy",
+   "ats": "smartrecruiters",
+   "slug": "unacademy"
+  },
+  {
+   "name": "Uber",
+   "ats": "smartrecruiters",
+   "slug": "uber"
+  },
+  {
+   "name": "Wise",
+   "ats": "smartrecruiters",
+   "slug": "wise"
+  },
+  {
+   "name": "Sodexo",
+   "ats": "smartrecruiters",
+   "slug": "sodexo"
+  },
+  {
+   "name": "ixigo",
+   "ats": "smartrecruiters",
+   "slug": "ixigo"
+  },
+  {
+   "name": "Lendingkart",
+   "ats": "smartrecruiters",
+   "slug": "lendingkart"
+  },
+  {
+   "name": "BlueStone",
+   "ats": "smartrecruiters",
+   "slug": "bluestone"
+  },
+  {
+   "name": "Rebel Foods",
+   "ats": "smartrecruiters",
+   "slug": "rebelfoods"
+  },
+  {
+   "name": "Freshworks",
+   "ats": "smartrecruiters",
+   "slug": "freshworks"
+  },
+  {
+   "name": "Navi",
+   "ats": "ashby",
+   "slug": "navi"
+  },
+  {
+   "name": "Truecaller",
+   "ats": "greenhouse",
+   "slug": "truecaller"
+  },
+  {
+   "name": "Zinnov",
+   "ats": "greenhouse",
+   "slug": "zinnov"
+  },
+  {
+   "name": "Simpplr",
+   "ats": "greenhouse",
+   "slug": "simpplr"
+  },
+  {
+   "name": "Airwallex",
+   "ats": "ashby",
+   "slug": "airwallex"
+  },
+  {
+   "name": "Fi Money",
+   "ats": "lever",
+   "slug": "epifi"
+  },
+  {
+   "name": "LinkedIn",
+   "ats": "lever",
+   "slug": "linkedin"
+  },
+  {
+   "name": "Pinterest",
+   "ats": "greenhouse",
+   "slug": "pinterest"
+  },
+  {
+   "name": "NielsenIQ",
+   "ats": "smartrecruiters",
+   "slug": "nielseniq"
+  },
+  {
+   "name": "Xiaomi India",
+   "ats": "smartrecruiters",
+   "slug": "xiaomiindia"
+  },
+  {
+   "name": "Turtlemint",
+   "ats": "smartrecruiters",
+   "slug": "turtlemint"
+  },
+  {
+   "name": "Loop Health",
+   "ats": "smartrecruiters",
+   "slug": "loophealth"
+  },
+  {
+   "name": "Unicommerce",
+   "ats": "keka",
+   "slug": "unicommerce"
+  },
+  {
+   "name": "Awfis",
+   "ats": "keka",
+   "slug": "awfis"
+  },
+  {
+   "name": "Jupiter",
+   "ats": "keka",
+   "slug": "jupiter"
+  },
+  {
+   "name": "Loop Health",
+   "ats": "keka",
+   "slug": "loop"
+  },
+  {
+   "name": "WebEngage",
+   "ats": "keka",
+   "slug": "webklipper"
+  },
+  {
+   "name": "Adda247",
+   "ats": "keka",
+   "slug": "adda247"
+  },
+  {
+   "name": "WinZO",
+   "ats": "keka",
+   "slug": "winzo"
+  },
+  {
+   "name": "Zypp Electric",
+   "ats": "keka",
+   "slug": "zypp"
+  },
+  {
+   "name": "Kuku FM",
+   "ats": "keka",
+   "slug": "kukufm"
+  },
+  {
+   "name": "Snitch",
+   "ats": "keka",
+   "slug": "snitch"
+  },
+  {
+   "name": "Truemeds",
+   "ats": "keka",
+   "slug": "truemeds"
+  },
+  {
+   "name": "Cars24",
+   "ats": "keka",
+   "slug": "cars24"
+  },
+  {
+   "name": "Sprinklr",
+   "ats": "workday",
+   "slug": "sprinklr.wd1/sprinklr/careers"
+  },
+  {
+   "name": "Mastercard",
+   "ats": "workday",
+   "slug": "mastercard.wd1/mastercard/CorporateCareers"
+  },
+  {
+   "name": "Visa",
+   "ats": "workday",
+   "slug": "visa.wd5/visa/Visa"
+  },
+  {
+   "name": "Genpact",
+   "ats": "workday",
+   "slug": "genpact.wd108/genpact/External_Careers"
+  },
+  {
+   "name": "Concentrix",
+   "ats": "workday",
+   "slug": "cnx.wd1/cnx/external_global"
+  },
+  {
+   "name": "Samsung",
+   "ats": "workday",
+   "slug": "sec.wd3/sec/Samsung_Careers"
+  },
+  {
+   "name": "JLL",
+   "ats": "workday",
+   "slug": "jll.wd1/jll/jllcareers"
+  },
+  {
+   "name": "Cushman & Wakefield",
+   "ats": "workday",
+   "slug": "cw.wd1/cw/External"
+  },
+  {
+   "name": "Accenture",
+   "ats": "workday",
+   "slug": "accenture.wd103/accenture/AccentureCareers"
+  },
+  {
+   "name": "S&P Global",
+   "ats": "workday",
+   "slug": "spgi.wd5/spgi/SPGI_Careers"
+  },
+  {
+   "name": "Wood Mackenzie",
+   "ats": "workday",
+   "slug": "woodmac.wd3/woodmac/woodmaccareers"
+  },
+  {
+   "name": "Pernod Ricard",
+   "ats": "workday",
+   "slug": "pernodricard.wd3/pernodricard/pernod-ricard"
+  },
+  {
+   "name": "Bacardi",
+   "ats": "workday",
+   "slug": "bacardi.wd3/bacardi/Jobs_Bacardi"
+  },
+  {
+   "name": "Expedia Group",
+   "ats": "workday",
+   "slug": "expedia.wd108/expedia/search"
+  },
+  {
+   "name": "HP",
+   "ats": "workday",
+   "slug": "hp.wd5/hp/ExternalCareerSite"
+  },
+  {
+   "name": "Affle",
+   "ats": "greenhouse",
+   "slug": "affle"
+  },
+  {
+   "name": "NoBroker",
+   "ats": "smartrecruiters",
+   "slug": "nobroker"
+  },
+  {
+   "name": "BharatPe",
+   "ats": "darwinbox",
+   "slug": "bharatpe"
+  },
+  {
+   "name": "CarDekho (GirnarSoft)",
+   "ats": "darwinbox",
+   "slug": "cardekho"
+  },
+  {
+   "name": "Blue Tokai",
+   "ats": "darwinbox",
+   "slug": "bluetokaicoffee"
+  },
+  {
+   "name": "AU Small Finance Bank",
+   "ats": "darwinbox",
+   "slug": "autalenthub"
+  },
+  {
+   "name": "JSW MG Motor India",
+   "ats": "darwinbox",
+   "slug": "mgmhr"
+  },
+  {
+   "name": "Tata 1mg",
+   "ats": "darwinbox",
+   "slug": "1mg"
+  },
+  {
+   "name": "Unacademy",
+   "ats": "darwinbox",
+   "slug": "unacademy"
+  },
+  {
+   "name": "BigBasket",
+   "ats": "darwinbox",
+   "slug": "bigbasket"
+  },
+  {
+   "name": "Dream11 (Dream Sports)",
+   "ats": "lever",
+   "slug": "dreamsports"
+  },
+  {
+   "name": "LeadSquared",
+   "ats": "darwinbox",
+   "slug": "leadsquaredhrms"
+  },
+  {
+   "name": "CleverTap",
+   "ats": "darwinbox",
+   "slug": "clevertap"
+  },
+  {
+   "name": "InsuranceDekho",
+   "ats": "darwinbox",
+   "slug": "insurancedekho"
+  },
+  {
+   "name": "HealthifyMe",
+   "ats": "darwinbox",
+   "slug": "healthify"
+  },
+  {
+   "name": "PharmEasy",
+   "ats": "darwinbox",
+   "slug": "myhr"
+  }
+ ]
+}

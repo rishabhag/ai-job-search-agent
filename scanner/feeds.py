@@ -1,4 +1,5 @@
-"""Pull open roles from public career-portal feeds (Greenhouse, Lever, SmartRecruiters, Ashby)
+"""Pull open roles from public career-portal feeds (Greenhouse, Lever, SmartRecruiters, Ashby,
+Workday, Keka, Darwinbox)
 and keep the ones that match the target titles and locations below.
 
 Usage: python3 feeds.py companies.json out.json
@@ -6,7 +7,8 @@ Usage: python3 feeds.py companies.json out.json
 Edit TITLE_OK / TITLE_BAD / LOC_OK / LOC_BAD and EXCLUDE_COMPANIES for your own search.
 The agent runs this at the start of every scan, then dedupes, scores and applies.
 """
-import json, re, sys, urllib.request
+import json, re, sys, time, urllib.error, urllib.request
+from datetime import date, datetime, timedelta, timezone
 
 # Companies never to apply to (for example, your current employer).
 EXCLUDE_COMPANIES = ("my current employer",)
@@ -22,10 +24,21 @@ LOC_OK = re.compile(r"delhi|ncr|saket|okhla|gurgaon|gurugram|noida|faridabad|gha
 LOC_BAD = re.compile(r"mumbai|pune|ahmedabad|gujarat|surat|vadodara|bangalore|bengaluru|hyderabad|chennai", re.I)
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "job-scan/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.load(r)
+def get(url, body=None, tries=3):
+    """GET (or POST when body is given) JSON. Waits and retries on 429/503 rate limits."""
+    data = json.dumps(body).encode() if body is not None else None
+    headers = {"User-Agent": "job-scan/1.0", "Accept": "application/json"}
+    if data:
+        headers["Content-Type"] = "application/json"
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers=headers)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or i == tries - 1:
+                raise
+            time.sleep(10 * (i + 1))
 
 
 def norm(company, title, loc, url, posted, src):
@@ -36,7 +49,7 @@ def norm(company, title, loc, url, posted, src):
 def greenhouse(slug, name):
     d = get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs")
     return [norm(name, j["title"], j.get("location", {}).get("name"), j["absolute_url"],
-                 (j.get("updated_at") or "")[:10], "Greenhouse") for j in d.get("jobs", [])]
+                 (j.get("first_published") or j.get("updated_at") or "")[:10], "Greenhouse") for j in d.get("jobs", [])]
 
 
 def lever(slug, name):
@@ -45,7 +58,10 @@ def lever(slug, name):
     for j in d:
         c = j.get("categories", {})
         locs = c.get("allLocations") or [c.get("location", "")]
-        out.append(norm(name, j["text"], ", ".join(l for l in locs if l), j["hostedUrl"], "", "Lever"))
+        posted = ""
+        if j.get("createdAt"):
+            posted = datetime.fromtimestamp(j["createdAt"] / 1000, timezone.utc).date().isoformat()
+        out.append(norm(name, j["text"], ", ".join(l for l in locs if l), j["hostedUrl"], posted, "Lever"))
     return out
 
 
@@ -75,7 +91,95 @@ def ashby(slug, name):
     return out
 
 
-FETCH = {"greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters, "ashby": ashby}
+# Workday keyword searches. Workday boards hold thousands of roles, so search instead of listing all.
+WORKDAY_TERMS = ["marketing", "growth", "brand", "strategy", "retention", "lifecycle", "CRM", "revenue", "pricing",
+                 "analytics", "go-to-market", "category", "customer value", "monetization"]
+
+
+def _workday_age(text):
+    """'Posted Today' / 'Posted Yesterday' / 'Posted 3 Days Ago' / 'Posted 30+ Days Ago' -> days."""
+    t = (text or "").lower()
+    if "today" in t:
+        return 0
+    if "yesterday" in t:
+        return 1
+    m = re.search(r"(\d+)\+?\s*day", t)
+    return int(m.group(1)) if m else None
+
+
+def workday(slug, name, max_age=None, terms=WORKDAY_TERMS):
+    """slug = '<host>/<tenant>/<site>', e.g. 'mastercard.wd1/mastercard/CorporateCareers'."""
+    host, tenant, site = slug.split("/")
+    base = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
+    out, seen = [], set()
+    for term in terms:
+        for offset in (0, 20):
+            d = get(f"{base}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
+            posts = d.get("jobPostings", [])
+            for j in posts:
+                path = j.get("externalPath", "")
+                if not path or path in seen:
+                    continue
+                seen.add(path)
+                age = _workday_age(j.get("postedOn"))
+                if max_age is not None and age is not None and age > max_age:
+                    continue
+                title = j.get("title", "")
+                if not TITLE_OK.search(title) or TITLE_BAD.search(title):
+                    continue
+                loc, posted = j.get("locationsText", ""), ""
+                if age is not None:
+                    posted = (date.today() - timedelta(days=age)).isoformat()
+                if not LOC_OK.search(loc + " " + path):
+                    # "3 Locations" or a city not in the path: read the posting for its full location list.
+                    try:
+                        info = get(f"{base}{path}").get("jobPostingInfo", {})
+                        loc = ", ".join([info.get("location", "")] + info.get("additionalLocations", []))
+                        posted = (info.get("startDate") or posted)[:10]
+                    except Exception:
+                        pass
+                out.append(norm(name, title, loc, f"https://{host}.myworkdayjobs.com/{site}{path}", posted, "Workday"))
+            ages = [_workday_age(j.get("postedOn")) for j in posts]
+            if len(posts) < 20 or (max_age is not None and ages and all(a is not None and a > max_age for a in ages)):
+                break
+            time.sleep(1)
+        time.sleep(1)
+    return out
+
+
+def keka(slug, name):
+    d = get(f"https://{slug}.keka.com/careers/api/jobs/default/active")
+    out = []
+    for j in d or []:
+        locs = j.get("jobLocations") or []
+        loc = ", ".join(x for l in locs for x in [l.get("city") or l.get("name"), l.get("countryName")] if x)
+        out.append(norm(name, j.get("title", ""), loc, f"https://{slug}.keka.com/careers/jobdetails/{j['id']}",
+                        (j.get("publishedOn") or "")[:10], "Keka"))
+    return out
+
+
+def darwinbox(slug, name):
+    """Darwinbox sits behind Cloudflare, which blocks some cloud IPs. Failures are reported, not fatal."""
+    base = f"https://{slug}.darwinbox.in"
+    out, page = [], 1
+    while page < 15:
+        d = get(f"{base}/ms/candidateapi/job/alljobs?companyId=main", {"page": page, "limit": 50})
+        rows = d.get("data") or []
+        for j in rows:
+            loc = " ".join(str(x) for x in [j.get("officelocation_show_arr", ""), j.get("locations", ""),
+                                            "remote" if j.get("is_remote") else ""] if x)
+            ts = j.get("posted_on") or j.get("created_on")
+            posted = datetime.fromtimestamp(int(ts), timezone.utc).date().isoformat() if ts else ""
+            out.append(norm(name, j.get("title") or j.get("designation_display_name") or "", loc,
+                            f"{base}/ms/candidatev2/main/careers/jobDetails/{j['id']}", posted, "Darwinbox"))
+        if not rows or len(out) >= int(d.get("job_counts") or 0):
+            break
+        page += 1
+    return out
+
+
+FETCH = {"greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters, "ashby": ashby,
+         "workday": workday, "keka": keka, "darwinbox": darwinbox}
 
 
 def keep(j):
