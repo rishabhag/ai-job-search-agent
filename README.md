@@ -42,10 +42,10 @@ The tracker sheet had everything in it, but I had to go looking. The app turns i
 | Screen | What it answers |
 |---|---|
 | **Home** | What needs me first, what came in, and where each company stands |
-| **To do** | Applications only I can finish, such as a sign-in or a declaration |
+| **To do** | What only I can finish, most urgent first. I can set an alarm or calendar entry for it |
 | **Jobs** | Best matches first, grouped by type of work, city and fit |
 | **People** | Who replied, what they said, and a button straight into that chat |
-| **Progress** | Applications, outreach and replies per day. Tap or slide on the chart to split it |
+| **Progress** | Applications, outreach and replies per day, against the days before. Touch the line for one day, or slide for several |
 
 Each interview gets its own folder with the meeting link, prep notes, travel and the exact CV I sent.
 
