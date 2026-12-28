@@ -1,6 +1,6 @@
 # AI Job Search Agent
 
-![I hired an AI agent to run my job search](docs/images/cover-ai-agent.png)
+![How the agent works: find, read, score, apply, reach out, track](docs/images/how-it-works.png)
 
 An AI agent, built and run with Claude, that treats a job search like a growth funnel. It finds fresh roles, reads the full job description, scores each one the way a recruiter would, applies, finds the right people at the company, and follows up. A phone app shows me what needs me and how the search is going. Anything that commits me waits for my review.
 
@@ -127,13 +127,7 @@ The first version scored job titles. It looked accurate and wasn't: a title can 
 
 **Step 2: a full read.** The agent marks each role on five questions:
 
-| Question | Weight |
-|---|---|
-| Have I done the daily work this description lists? | 40% |
-| Is it the same kind of business and data? | 20% |
-| Would a recruiter see that on my CV within ten seconds? | 20% |
-| Is the level right? | 10% |
-| Is there a reason to pick me over others? | 10% |
+![The five questions and their weights](docs/images/how-jobs-are-scored.png)
 
 **Step 3: honest limits.** Some things cap the score however good the rest looks:
 
