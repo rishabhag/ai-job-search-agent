@@ -4,29 +4,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Job Search Agent, built with Claude</title>
 <meta name="description" content="How I built an AI agent and a phone app to run my job search like a growth funnel.">
-<meta property="og:title" content="I hired an AI agent to run my job search">
+<meta property="og:title" content="AI Job Search Agent, built with Claude">
 <meta property="og:description" content="An AI agent and a phone app, designed by me and built with Claude.">
-<meta property="og:image" content="https://rishabhag.github.io/ai-job-search-agent/images/cover-ai-agent.png">
+<meta property="og:image" content="https://rishabhag.github.io/ai-job-search-agent/images/app-screens.png">
 <meta property="og:url" content="https://rishabhag.github.io/ai-job-search-agent/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a single reading column of case-study sections, with one wide pipeline diagram and a funnel chart. Amber marks every point where a human decides. */
+/* Layout: a single reading column of case-study sections, with one wide pipeline diagram and a funnel chart. Orange marks every point where a human decides. */
 :root{
-  --paper:#F5F7F6; --surface:#FFFFFF; --ink:#13201D; --muted:#56655F; --line:#D9E1DD;
-  --teal:#0E6B57; --teal-soft:#E1EFEA; --amber:#B7741A; --amber-soft:#FAEBD3;
+  --paper:#F2F3FA; --surface:#FFFFFF; --ink:#171B38; --muted:#5A6080; --line:#DDE1F0;
+  --teal:#3D50C3; --teal-soft:#E6E9F7; --amber:#C2552D; --amber-soft:#FFEEE7;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#0F1614; --surface:#16201D; --ink:#E6EEEA; --muted:#9AABA4; --line:#2A3833;
-  --teal:#4FC2A2; --teal-soft:#16322B; --amber:#E3A54C; --amber-soft:#3A2A12; color-scheme:dark } }
+  --paper:#0E1124; --surface:#191D38; --ink:#ECEEFB; --muted:#A5ABCB; --line:#2B3054;
+  --teal:#93A4FF; --teal-soft:#232847; --amber:#FF9F7C; --amber-soft:#432B2C; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --paper:#0F1614; --surface:#16201D; --ink:#E6EEEA; --muted:#9AABA4; --line:#2A3833;
-  --teal:#4FC2A2; --teal-soft:#16322B; --amber:#E3A54C; --amber-soft:#3A2A12; color-scheme:dark }
+  --paper:#0E1124; --surface:#191D38; --ink:#ECEEFB; --muted:#A5ABCB; --line:#2B3054;
+  --teal:#93A4FF; --teal-soft:#232847; --amber:#FF9F7C; --amber-soft:#432B2C; color-scheme:dark }
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
@@ -137,7 +137,7 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
   <span class="label">The app</span>
   <h2>It opens on the one thing that needs me next.</h2>
   <p>The tracker sheet had everything in it, but I had to go looking. So I had an app built for it, on my phone and on the web. Home shows what needs me, what came in and where each company stands. The numbers come later, on their own screen.</p>
-  <figure class="shot"><img src="images/app-screens.png" width="2400" height="1480" loading="lazy" alt="Four screens of the app: Home with an interview countdown, Jobs with the best matches, People with the newest replies, and Progress with a chart of applications per day"><figcaption class="note">Screens show invented sample data.</figcaption></figure>
+  <figure class="shot"><img src="images/app-screens.png" width="2400" height="1254" loading="lazy" alt="Four screens of the app: Home with an interview countdown, Jobs with the best matches, People with the newest replies, and Progress with a chart of applications per day"><figcaption class="note">Screens show invented sample data.</figcaption></figure>
   <div class="role">
     <div><h3>Everything for an interview in one place</h3><p>Meeting link, prep notes, travel and the exact CV I sent.</p></div>
     <div><h3>Straight into the chat</h3><p>Each person has a button that opens my WhatsApp, LinkedIn or email conversation with them.</p></div>
@@ -196,7 +196,7 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
     <div class="f"><span class="lab">People who wrote back</span><span class="bw"><span class="b o" style="width:8.5%"></span><span class="num">100+</span></span></div>
     <div class="f"><span class="lab">Companies that moved to an interview or a call</span><span class="bw"><span class="b o" style="width:0.5%"></span><span class="num">6</span></span></div>
   </div>
-  <p class="note">Bars share one scale. Teal is the application funnel, amber is outreach. Accepted invites and automatic replies are not counted as writing back. Counts come from the tracker and message logs on 28 December.</p>
+  <p class="note">Bars share one scale. Blue is the application funnel, orange is outreach. Accepted invites and automatic replies are not counted as writing back. Counts come from the tracker and message logs on 28 December.</p>
   <p>The replies and conversations are the numbers I care about. Reaching this many people by hand, alongside a full-time job, wouldn't have been possible.</p>
 </section>
 
