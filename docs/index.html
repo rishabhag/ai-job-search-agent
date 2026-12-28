@@ -1,4 +1,14 @@
-<title>Job Search Agent</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Job Search Agent, built with Claude</title>
+<meta name="description" content="How I built an AI agent and a phone app to run my job search like a growth funnel.">
+<meta property="og:title" content="I hired an AI agent to run my job search">
+<meta property="og:description" content="An AI agent and a phone app, designed by me and built with Claude.">
+<meta property="og:image" content="https://rishabhag.github.io/ai-job-search-agent/images/cover-ai-agent.png">
+<meta property="og:url" content="https://rishabhag.github.io/ai-job-search-agent/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -51,18 +61,6 @@ header{display:grid;gap:22px;padding-block:56px 44px}
 .sw{width:12px;height:12px;border-radius:2px;border:1px solid var(--line);background:var(--surface)}
 .sw.a{background:var(--amber-soft);border-color:var(--amber)}
 
-/* day */
-.day{overflow-x:auto}
-.day-track{position:relative;min-width:620px;height:96px;border-bottom:1px solid var(--line);margin-top:8px}
-.tick{position:absolute;bottom:-22px;transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
-.ev{position:absolute;bottom:0;transform:translateX(-50%);display:grid;justify-items:center;gap:4px}
-.ev .bar{width:3px;background:var(--teal);border-radius:2px}
-.ev .t{font-family:var(--mono);font-size:.68rem;color:var(--ink);white-space:nowrap}
-.ev.h .bar{background:var(--amber);width:5px}
-.ev.r .bar{background:var(--muted);width:3px}
-.ev.r .t{color:var(--muted)}
-.hourly{position:absolute;left:4.17%;right:4.17%;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px calc(100%/15))}
-
 /* two column lists */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
@@ -71,7 +69,7 @@ header{display:grid;gap:22px;padding-block:56px 44px}
 
 /* score */
 .score{display:grid;gap:8px;max-width:560px}
-.row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:.92rem}
+.row{display:grid;grid-template-columns:180px 1fr 44px;gap:12px;align-items:center;font-size:.92rem}
 .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .fill{height:100%;background:var(--teal)}
 .row .v{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
@@ -97,74 +95,72 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
   .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split,.role{grid-template-columns:1fr}
   .f{grid-template-columns:1fr;gap:4px}
-  .row{grid-template-columns:110px 1fr 40px}
+  .row{grid-template-columns:130px 1fr 40px}
 }
 @media (max-width:420px){ .pipe{grid-template-columns:1fr} }
+.shot{margin:0;display:grid;gap:8px}.shot img{display:block;width:100%;height:auto;border-radius:10px}
 </style>
 
 <div class="wrap">
 <header>
   <span class="label">Case study · AI product design</span>
-  <h1>I treated my job search like a growth funnel, then built an AI agent to run it.</h1>
-  <p class="lede">A Claude-based agent that finds fresh roles across North India, applies within hours of posting, and lines up conversations with recruiters. I designed what it does, what it is never allowed to do, and where it has to ask me first.</p>
-  <div class="byline"><span><b>Rishabh Agrawal</b></span><span>Marketing, growth and CLM</span><span>XLRI alumnus</span><span>Delhi NCR</span></div>
-  <span class="stamp"><i></i>Live since 29 Nov 2026 · 7 runs every weekday</span>
+  <h1>I treated my job search like a growth funnel, then built an AI agent and an app to run it.</h1>
+  <p class="lede">A Claude-based agent that finds fresh roles across North India, reads them the way a recruiter would, applies, and lines up conversations. A phone app shows me what needs me next. I designed what it does, what it is never allowed to do, and where it has to ask me first.</p>
+  <div class="byline"><span><b>Rishabh Agrawal</b></span><span>Marketing and growth</span><span>XLRI alumnus</span><span>Delhi NCR</span></div>
+  <span class="stamp"><i></i>Live since 29 Nov 2026 · Updated 28 Dec 2026</span>
 </header>
 
 <section>
   <span class="label">The problem</span>
   <h2>Job hunting is an acquisition funnel with terrible conversion.</h2>
   <p>Good roles get hundreds of applicants in the first day or two, so the people who apply early get read first. But openings are spread across company career pages, LinkedIn, iimjobs, Naukri, Indeed and email alerts. Checking all of them several times a day, tailoring each application, and then finding the right recruiter to follow up with is a full-time job on its own.</p>
-  <p>I've spent my career on acquisition and retention funnels in telecom, so I framed it the same way: widen the top of the funnel, cut the time to first touch, and personalise follow-ups. The difference is that here the "campaign manager" is an AI agent, and I'm the one setting strategy and guardrails.</p>
+  <p>I've spent my career turning ideas into customer growth and retention, so I framed it the same way: widen the top of the funnel, cut the time to first touch, and personalise follow-ups. The difference is that here the "campaign manager" is an AI agent, and I'm the one setting strategy and guardrails.</p>
 </section>
 
 <section>
   <span class="label">How it works</span>
   <h2>Eight steps, one human checkpoint.</h2>
   <div class="pipe">
-    <div class="step"><span class="n">01 · Find</span><h3>Scan sources</h3><p>Career portals, job boards, LinkedIn, job-alert emails, an alumni job group, and leads from a second research agent. Newest first.</p></div>
-    <div class="step"><span class="n">02 · Filter</span><h3>Dedupe and screen</h3><p>Drops roles already seen, junior titles, low pay bands and cities outside North India.</p></div>
-    <div class="step"><span class="n">03 · Score</span><h3>Rank 0 to 100</h3><p>Role fit, seniority, location, company and freshness. Under 24 hours old jumps the queue.</p></div>
-    <div class="step"><span class="n">04 · Apply</span><h3>Submit applications</h3><p>Fills forms with my CV and honest answers, and writes a short cover note for top matches.</p></div>
+    <div class="step"><span class="n">01 · Find</span><h3>Scan sources</h3><p>About 200 company careers sites and several job boards, twice a day with no AI cost, plus job alerts and a second research agent.</p></div>
+    <div class="step"><span class="n">02 · Filter</span><h3>Dedupe and screen</h3><p>Drops roles already seen, off-profile titles, low pay bands and cities outside North India.</p></div>
+    <div class="step"><span class="n">03 · Score</span><h3>Read, then rank</h3><p>Reads the full description and asks whether a recruiter would call me. Strongest first, then newest.</p></div>
+    <div class="step"><span class="n">04 · Apply</span><h3>Submit applications</h3><p>Fills forms with my CV and honest answers, on the company's own careers page wherever there is one.</p></div>
     <div class="step"><span class="n">05 · Research</span><h3>Find the people</h3><p>Alumni at the company first, for a referral. Then HR and the hiring team. Verified work emails only.</p></div>
-    <div class="step gate"><span class="n">06 · Check</span><h3>Commitments come to me</h3><p>Interview times, salary, documents and replies to close contacts wait for me as drafts.</p></div>
+    <div class="step gate"><span class="n">06 · Check</span><h3>Commitments come to me</h3><p>Interview times, salary, documents and messages to close contacts wait for me.</p></div>
     <div class="step"><span class="n">07 · Reach out</span><h3>Send and follow up</h3><p>WhatsApp, LinkedIn and email, with the job link and CV attached. Follow up after 3 quiet days.</p></div>
-    <div class="step"><span class="n">08 · Report</span><h3>Track and digest</h3><p>Every role, message and reply logged to a tracker. Replies checked three times a day.</p></div>
+    <div class="step"><span class="n">08 · Report</span><h3>Track in the app</h3><p>Every role, message and reply in one tracker, updated every hour and shown in my phone app. Replies checked about every three hours.</p></div>
   </div>
   <div class="legend"><span><i class="sw"></i>Agent acts on its own</span><span><i class="sw a"></i>Waits for my decision</span></div>
 </section>
 
 <section>
-  <span class="label">A day in the life (IST)</span>
-  <h2>A typical weekday: one scan, three outreach runs, three reply checks.</h2>
-  <div class="day" role="img" aria-label="Weekday timeline: scan and apply at 8:51 AM; outreach at 10:27 AM, 1:27 PM and 6:27 PM; reply checks at 9 AM, 3 PM and 9 PM.">
-    <div class="day-track">
-      <div class="ev" style="left:15.67%"><span class="t">8:51 scan</span><span class="bar" style="height:64px"></span></div>
-      <div class="ev r" style="left:16.67%"><span class="t"></span><span class="bar" style="height:22px"></span></div>
-      <div class="ev h" style="left:26.33%"><span class="t">10:27</span><span class="bar" style="height:48px"></span></div>
-      <div class="ev h" style="left:46.33%"><span class="t">1:27</span><span class="bar" style="height:48px"></span></div>
-      <div class="ev r" style="left:56.67%"><span class="t">3:00</span><span class="bar" style="height:30px"></span></div>
-      <div class="ev h" style="left:79.67%"><span class="t">6:27</span><span class="bar" style="height:48px"></span></div>
-      <div class="ev r" style="left:96.67%"><span class="t">9:00</span><span class="bar" style="height:30px"></span></div>
-      <span class="tick" style="left:3.33%">7 AM</span><span class="tick" style="left:23.33%">10 AM</span><span class="tick" style="left:43.33%">1 PM</span><span class="tick" style="left:63.33%">4 PM</span><span class="tick" style="left:83.33%">7 PM</span><span class="tick" style="left:96.67%">9 PM</span>
-    </div>
+  <span class="label">The app</span>
+  <h2>It opens on the one thing that needs me next.</h2>
+  <p>The tracker sheet had everything in it, but I had to go looking. So I had an app built for it, on my phone and on the web. Home shows what needs me, what came in and where each company stands. The numbers come later, on their own screen.</p>
+  <figure class="shot"><img src="images/app-screens.png" width="2400" height="1480" loading="lazy" alt="Four screens of the app: Home with an interview countdown, Jobs with the best matches, People with the newest replies, and Progress with a chart of applications per day"><figcaption class="note">Screens show invented sample data.</figcaption></figure>
+  <div class="role">
+    <div><h3>Everything for an interview in one place</h3><p>Meeting link, prep notes, travel and the exact CV I sent.</p></div>
+    <div><h3>Straight into the chat</h3><p>Each person has a button that opens my WhatsApp, LinkedIn or email conversation with them.</p></div>
+    <div><h3>Private by design</h3><p>Personal data in the phone app is encrypted. It opens with a private code, then fingerprint or PIN.</p></div>
+    <div><h3>No surprise AI costs</h3><p>Opening or refreshing the app never calls the AI. Only the Send button does.</p></div>
+    <div><h3>Shows only what really happened</h3><p>A stage is ticked when it has a date or a confirmation, never on a guess.</p></div>
+    <div><h3>Light enough for a slow phone</h3><p>Each page has a limit on how much it draws, and very little moves.</p></div>
   </div>
-  <p class="note" style="margin-top:18px">Teal is the daily scan and apply run. Amber is outreach. Grey is reply checks (9 AM, 3 PM, 9 PM). On weekends only outreach runs, Saturday afternoon and Sunday evening. Every run is a fresh session that reads one rules file first, so nothing depends on a long chat history.</p>
 </section>
 
 <section>
   <span class="label">Scoring</span>
-  <h2>A lead score, the same way I'd score a prospect.</h2>
-  <p>Every role gets a score out of 100. I started with a cutoff of 60, saw it was filtering out roles I'd happily interview for, and dropped it to 40 on day two. Recency carries the most weight, because an application in the first 24 hours is worth far more than a perfect one a week later.</p>
-  <div class="score" aria-label="Example score for a Growth Manager, CVM role in Noida">
-    <span class="label">Example · Growth Manager, CVM · Noida · posted today</span>
-    <div class="row"><span>Role fit</span><span class="track"><span class="fill" style="width:95%;display:block"></span></span><span class="v">95</span></div>
-    <div class="row"><span>Seniority</span><span class="track"><span class="fill" style="width:85%;display:block"></span></span><span class="v">85</span></div>
-    <div class="row"><span>Location</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="v">100</span></div>
-    <div class="row"><span>Company</span><span class="track"><span class="fill" style="width:80%;display:block"></span></span><span class="v">80</span></div>
-    <div class="row"><span>Freshness</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><span class="v">100</span></div>
-    <div class="row" style="font-weight:600"><span>Overall</span><span></span><span class="v">90</span></div>
+  <h2>Would a recruiter who reads this call me?</h2>
+  <p>The first version scored job titles. It looked accurate and wasn't: a title can match while the actual job needs a different background. Now the full description is read against my CV. If a job site hides it, the scan looks for the same role on the company's own careers site first.</p>
+  <div class="score" aria-label="The five questions and their weights">
+    <span class="label">Five questions and their weights</span>
+    <div class="row"><span>Same daily work</span><span class="track"><span class="fill" style="width:80%;display:block"></span></span><span class="v">40%</span></div>
+    <div class="row"><span>Same kind of business</span><span class="track"><span class="fill" style="width:40%;display:block"></span></span><span class="v">20%</span></div>
+    <div class="row"><span>Visible on my CV</span><span class="track"><span class="fill" style="width:40%;display:block"></span></span><span class="v">20%</span></div>
+    <div class="row"><span>Right level</span><span class="track"><span class="fill" style="width:20%;display:block"></span></span><span class="v">10%</span></div>
+    <div class="row"><span>Reason to pick me</span><span class="track"><span class="fill" style="width:20%;display:block"></span></span><span class="v">10%</span></div>
   </div>
+  <p>Some things cap the score however good the rest looks: a must-have industry I don't have, one specialist tool that is the whole job, mostly cold selling, or a description nobody could find. Years of experience only nudge it. Every score comes with a line on what fits and what is missing, so I can disagree.</p>
 </section>
 
 <section>
@@ -175,34 +171,33 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
     <div class="box"><h3>Runs on its own</h3><ul>
       <li>Scanning, scoring and logging every role</li>
       <li>Submitting applications with my CV</li>
-      <li>Sending outreach and follow-ups, after checking that nobody at the company has already replied</li>
+      <li>Sending outreach and follow-ups, after checking past conversations with that person and company</li>
       <li>Finding recruiters and hiring managers</li>
       <li>Checking replies and logging every step</li>
     </ul></div>
     <div class="box a"><h3>Needs me, or never happens</h3><ul>
-      <li>Interview times, salary, documents and replies to people I know well come to me as drafts</li>
-      <li>Only verified email addresses, never guessed ones, and nothing sent between 10 PM and 8 AM</li>
+      <li>Interview times, salary, documents and messages to people I chat with regularly come to me</li>
+      <li>Only verified email addresses, never guessed ones, and no direct messages between 10 PM and 8 AM</li>
       <li>Never enters passwords, solves CAPTCHAs or shares ID numbers</li>
       <li>Never claims a skill or tool my CV doesn't show</li>
       <li>Never says yes to relocation on my behalf</li>
-      <li>Calls my phone only when blocked, at most twice a day and never late at night</li>
     </ul></div>
   </div>
 </section>
 
 <section>
   <span class="label">Results so far</span>
-  <h2>First three weeks, 29 November to 18 December 2026.</h2>
+  <h2>First month, 29 November to 28 December 2026.</h2>
+  <p>More than 4,600 job links checked, to get to this:</p>
   <div class="funnel">
-    <div class="f"><span class="lab">Roles screened</span><span class="bw"><span class="b" style="width:85%"></span><span class="num">770+</span></span></div>
-    <div class="f"><span class="lab">Shortlisted (scored and logged)</span><span class="bw"><span class="b" style="width:27.8%"></span><span class="num">252</span></span></div>
-    <div class="f"><span class="lab">Applications submitted</span><span class="bw"><span class="b" style="width:14.5%"></span><span class="num">131</span></span></div>
-    <div class="f"><span class="lab">People contacted (alumni, HR, hiring teams)</span><span class="bw"><span class="b o" style="width:36.3%"></span><span class="num">329</span></span></div>
-    <div class="f"><span class="lab">People who wrote back</span><span class="bw"><span class="b o" style="width:9.7%"></span><span class="num">88</span></span></div>
-    <div class="f"><span class="lab">Interview or assessment stages</span><span class="bw"><span class="b o" style="width:0.6%"></span><span class="num">4</span></span></div>
+    <div class="f"><span class="lab">Roles shortlisted and logged</span><span class="bw"><span class="b" style="width:84%"></span><span class="num">990+</span></span></div>
+    <div class="f"><span class="lab">Applications submitted</span><span class="bw"><span class="b" style="width:36.5%"></span><span class="num">430+</span></span></div>
+    <div class="f"><span class="lab">People contacted (alumni, HR, hiring teams)</span><span class="bw"><span class="b o" style="width:55.2%"></span><span class="num">650+</span></span></div>
+    <div class="f"><span class="lab">People who wrote back</span><span class="bw"><span class="b o" style="width:8.5%"></span><span class="num">100+</span></span></div>
+    <div class="f"><span class="lab">Companies that moved to an interview or a call</span><span class="bw"><span class="b o" style="width:0.5%"></span><span class="num">6</span></span></div>
   </div>
-  <p class="note">Bars share one scale (the longest bar is 770 roles). Teal is the application funnel, amber is outreach. Counts come from the tracker and outreach logs on 18 December.</p>
-  <p>88 people writing back and four interview or assessment stages in under three weeks is the number I care about. Reaching that by hand, alongside a full-time job, wouldn't have been possible.</p>
+  <p class="note">Bars share one scale. Teal is the application funnel, amber is outreach. Accepted invites and automatic replies are not counted as writing back. Counts come from the tracker and message logs on 28 December.</p>
+  <p>The replies and conversations are the numbers I care about. Reaching this many people by hand, alongside a full-time job, wouldn't have been possible.</p>
 </section>
 
 <section>
@@ -210,24 +205,25 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
   <h2>I was the product owner. Claude was the team.</h2>
   <div class="role">
     <div><h3>Defined the target customer</h3><p>Titles, seniority, cities and pay band, written as plain rules the agent checks every run.</p></div>
-    <div><h3>Designed the scoring model</h3><p>Chose the factors and weights, then tuned the cutoff from real results.</p></div>
+    <div><h3>Designed the scoring model</h3><p>Moved it from matching titles to thinking like the recruiter, then tuned it on real roles.</p></div>
     <div><h3>Set the guardrails</h3><p>Drew the line between automatic and approved, and wrote the honesty rules for forms.</p></div>
     <div><h3>Owned the voice</h3><p>Outreach has to sound like me, short and human, with the job link and CV up front.</p></div>
     <div><h3>Ran it like a campaign</h3><p>Tracked the funnel daily and changed sources, timing and thresholds based on what converted.</p></div>
     <div><h3>Wrote the rules</h3><p>Every instruction I give is dated and kept in one rules file the agent reads first on every run. The newest rule wins.</p></div>
   </div>
   <div class="stack" aria-label="Tools used">
-    <span>Claude</span><span>Claude Code</span><span>Greenhouse, Lever, Ashby, SmartRecruiters APIs</span><span>LinkedIn</span><span>Apollo</span><span>Gmail</span><span>Google Sheets</span><span>WhatsApp</span><span>Zapier</span><span>Python</span>
+    <span>Claude</span><span>Claude Code</span><span>Greenhouse, Lever, Ashby, SmartRecruiters APIs</span><span>LinkedIn</span><span>FullEnrich</span><span>Gmail</span><span>Google Sheets</span><span>WhatsApp</span><span>Zapier</span><span>GitHub Actions</span><span>Python</span><span>JavaScript</span><span>Android</span>
   </div>
 </section>
 
 <section>
   <span class="label">What I took away</span>
-  <h2>Five lessons I'd bring to any team adopting AI.</h2>
+  <h2>Six lessons I'd bring to any team adopting AI.</h2>
   <div class="role">
     <div><h3>Start from the funnel, not the tool</h3><p>The agent was useful because the goal and metrics were clear before any automation was built.</p></div>
     <div><h3>Guardrails are features</h3><p>Deciding where a human approves is what makes it safe to let AI move fast everywhere else.</p></div>
-    <div><h3>Speed compounds</h3><p>Being first to apply and first to follow up mattered more than polishing each application.</p></div>
+    <div><h3>Score for the other side of the table</h3><p>Matching on my own terms gave me a long list. Thinking like the recruiter gave me a useful one.</p></div>
+    <div><h3>Show the next action, not the data</h3><p>The app became useful when it opened on what needs me instead of on charts.</p></div>
     <div><h3>Iterate on live data</h3><p>The first version was too picky. Two days of real numbers told me exactly what to change.</p></div>
     <div><h3>Put memory in files, not chats</h3><p>One long chat buried old instructions. Short fresh runs that read a single rules file are cheaper and more reliable.</p></div>
   </div>
@@ -238,3 +234,4 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:.85rem;color:
   <span>Personal details, contact lists and tracker data are kept off this page on purpose.</span>
 </footer>
 </div>
+</html>
